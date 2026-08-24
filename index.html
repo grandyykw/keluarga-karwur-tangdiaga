@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keluarga Karwur Tangdiaga</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1e3a5f;
+      --secondary: #2f6f95;
+      --light: #f4f7fa;
+      --white: #ffffff;
+      --text: #263238;
+      --muted: #6b7280;
+      --gold: #c9a227;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(30, 58, 95, 0.96);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 7%;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #d9c36a;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      background:
+        linear-gradient(
+          rgba(20, 45, 72, 0.8),
+          rgba(20, 45, 72, 0.88)
+        ),
+        radial-gradient(circle at center, #4d88aa, #172d48);
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .family-symbol {
+      width: 95px;
+      height: 95px;
+      border: 3px solid var(--gold);
+      border-radius: 50%;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+    }
+
+    .verse {
+      margin-top: 30px;
+      font-style: italic;
+      color: #e8d88a;
+    }
+
+    /* SECTION */
+    section {
+      padding: 80px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* INFO */
+    .family-info {
+      max-width: 900px;
+      margin: auto;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .info-item {
+      padding: 20px;
+      border-left: 4px solid var(--secondary);
+      background: #f8fafc;
+      border-radius: 8px;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    /* PARENTS */
+    .parents {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .person-card {
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+      transition: 0.3s;
+    }
+
+    .person-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .person-icon {
+      width: 75px;
+      height: 75px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .person-card h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .role {
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* CHILDREN */
+    .children-section {
+      background: white;
+    }
+
+    .children-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .child-card {
+      background: #f8fafc;
+      border-radius: 15px;
+      padding: 25px;
+      border-top: 4px solid var(--secondary);
+      transition: 0.3s;
+    }
+
+    .child-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .child-number {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .child-card h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .child-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* TREE */
+    .tree {
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .tree-parent {
+      display: inline-flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+
+    .tree-person {
+      background: white;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 15px 20px;
+      min-width: 220px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    }
+
+    .tree-person strong {
+      display: block;
+      color: var(--primary);
+    }
+
+    .tree-line {
+      width: 3px;
+      height: 45px;
+      background: var(--secondary);
+      margin: -50px auto 20px;
+    }
+
+    .tree-children {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .tree-child {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.9rem;
+    }
+
+    /* VALUES */
+    .values {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .value-card {
+      text-align: center;
+      background: white;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 7px 20px rgba(0,0,0,0.06);
+    }
+
+    .value-icon {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .value-card h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    /* LOCATION */
+    .location {
+      max-width: 850px;
+      margin: auto;
+      background: var(--primary);
+      color: white;
+      border-radius: 20px;
+      padding: 45px;
+      text-align: center;
+    }
+
+    .location h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #14283f;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    footer p {
+      opacity: 0.8;
+      margin: 5px 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      nav {
+        padding: 13px 5%;
+      }
+
+      nav ul {
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 0.8rem;
+      }
+
+      .info-grid,
+      .parents,
+      .children-grid,
+      .tree-children,
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 5%;
+      }
+
+      .hero h1 {
+        font-size: 2.7rem;
+      }
+
+      .family-info {
+        padding: 25px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      nav .logo {
+        font-size: 1rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        min-height: 90vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">Karwur Tangdiaga</div>
+    <ul>
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#keluarga">Keluarga</a></li>
+      <li><a href="#anak">Anak</a></li>
+      <li><a href="#silsilah">Silsilah</a></li>
+      <li><a href="#nilai">Nilai Keluarga</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="hero-content">
+
+      <div class="family-symbol">K</div>
+
+      <h1>Keluarga Karwur Tangdiaga</h1>
+
+      <p>
+        Sebuah keluarga, satu ikatan, dan perjalanan yang terus bertumbuh.
+      </p>
+
+      <p class="verse">
+        "Tetapi aku dan seisi rumahku, kami akan beribadah kepada TUHAN."
+        <br>
+        Yosua 24:15
+      </p>
+
+    </div>
+  </section>
+
+  <!-- INFORMASI KELUARGA -->
+  <section id="keluarga">
+
+    <div class="section-title">
+      <h2>Informasi Keluarga</h2>
+      <p>Data umum keluarga Karwur Tangdiaga</p>
+    </div>
+
+    <div class="family-info">
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <strong>Nama Keluarga</strong>
+          Karwur Tangdiaga
+        </div>
+
+        <div class="info-item">
+          <strong>Jumlah Anak</strong>
+          6 orang
+        </div>
+
+        <div class="info-item">
+          <strong>Agama</strong>
+          Kristen
+        </div>
+
+        <div class="info-item">
+          <strong>Lokasi</strong>
+          Kompleks Lembah Hijau, Wosi Dalam
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ORANG TUA -->
+  <section>
+
+    <div class="section-title">
+      <h2>Orang Tua</h2>
+      <p>Kepala keluarga dan ibu keluarga</p>
+    </div>
+
+    <div class="parents">
+
+      <div class="person-card">
+        <div class="person-icon">H</div>
+        <div class="role">Kepala Keluarga</div>
+        <h3>Hendra Yessi Edward Karwur</h3>
+        <p>28 April 1980</p>
+        <p>Kristen</p>
+      </div>
+
+      <div class="person-card">
+        <div class="person-icon">I</div>
+        <div class="role">Ibu Keluarga</div>
+        <h3>Ida Hayati Tangdiaga</h3>
+        <p>20 Juli 1982</p>
+        <p>Kristen</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ANAK -->
+  <section class="children-section" id="anak">
+
+    <div class="section-title">
+      <h2>Enam Anak</h2>
+      <p>Generasi penerus keluarga Karwur Tangdiaga</p>
+    </div>
+
+    <div class="children-grid">
+
+      <div class="child-card">
+        <div class="child-number">ANAK PERTAMA</div>
+        <h3>Hizkia Lexantdo Karwur</h3>
+        <p>Tanggal lahir: 20 Agustus 2006</p>
+        <p>Agama: Kristen</p>
+      </div>
+
+      <div class="child-card">
+        <div class="child-number">ANAK KEDUA</div>
+        <h3>Grandy Randa Karwur</h3>
+        <p>Tanggal lahir: 25 Agustus 2009</p>
+        <p>Agama: Kristen</p>
+      </div>
+
+      <div class="child-card">
+        <div class="child-number">ANAK KETIGA</div>
+        <h3>Elryo Calvin Karwur</h3>
+        <p>Tanggal lahir: 23 Juli 2013</p>
+        <p>Agama: Kristen</p>
+      </div>
+
+      <div class="child-card">
+        <div class="child-number">ANAK KEEMPAT</div>
+        <h3>Hasselt Kawulur Karwur</h3>
+        <p>Tanggal lahir: 16 Desember 2014</p>
+        <p>Agama: Kristen</p>
+      </div>
+
+      <div class="child-card">
+        <div class="child-number">ANAK KELIMA</div>
+        <h3>Joelosteen Tangdiaga Karwur</h3>
+        <p>Tanggal lahir: 28 Juli 2016</p>
+        <p>Agama: Kristen</p>
+      </div>
+
+      <div class="child-card">
+        <div class="child-number">ANAK KEENAM</div>
+        <h3>Janeeta Jesika Karwur</h3>
+        <p>Tanggal lahir: 22 Maret 2018</p>
+        <p>Agama: Kristen</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SILSILAH -->
+  <section id="silsilah">
+
+    <div class="section-title">
+      <h2>Silsilah Keluarga</h2>
+      <p>Struktur keluarga Karwur Tangdiaga</p>
+    </div>
+
+    <div class="tree">
+
+      <div class="tree-parent">
+
+        <div class="tree-person">
+          <strong>Hendra Yessi Edward Karwur</strong>
+          <small>28 April 1980</small>
+        </div>
+
+        <div class="tree-person">
+          <strong>Ida Hayati Tangdiaga</strong>
+          <small>20 Juli 1982</small>
+        </div>
+
+      </div>
+
+      <div class="tree-line"></div>
+
+      <div class="tree-children">
+
+        <div class="tree-child">
+          <strong>1.</strong><br>
+          Hizkia Lexantdo Karwur<br>
+          20 Agustus 2006
+        </div>
+
+        <div class="tree-child">
+          <strong>2.</strong><br>
+          Grandy Randa Karwur<br>
+          25 Agustus 2009
+        </div>
+
+        <div class="tree-child">
+          <strong>3.</strong><br>
+          Elryo Calvin Karwur<br>
+          23 Juli 2013
+        </div>
+
+        <div class="tree-child">
+          <strong>4.</strong><br>
+          Hasselt Kawulur Karwur<br>
+          16 Desember 2014
+        </div>
+
+        <div class="tree-child">
+          <strong>5.</strong><br>
+          Joelosteen Tangdiaga Karwur<br>
+          28 Juli 2016
+        </div>
+
+        <div class="tree-child">
+          <strong>6.</strong><br>
+          Janeeta Jesika Karwur<br>
+          22 Maret 2018
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- NILAI KELUARGA -->
+  <section id="nilai">
+
+    <div class="section-title">
+      <h2>Nilai Keluarga</h2>
+      <p>Hal-hal yang menjadi dasar kehidupan keluarga</p>
+    </div>
+
+    <div class="values">
+
+      <div class="value-card">
+        <div class="value-icon">✝</div>
+        <h3>Iman</h3>
+        <p>
+          Menjadikan Tuhan sebagai dasar dalam kehidupan keluarga.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">♥</div>
+        <h3>Kasih</h3>
+        <p>
+          Menjaga kasih, kepedulian, dan hubungan antaranggota keluarga.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">∞</div>
+        <h3>Kebersamaan</h3>
+        <p>
+          Tumbuh dan menghadapi perjalanan kehidupan sebagai satu keluarga.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LOKASI -->
+  <section>
+
+    <div class="location">
+
+      <h3>Rumah Keluarga</h3>
+
+      <p>
+        Kompleks Lembah Hijau, Wosi Dalam
+      </p>
+
+      <p style="margin-top:15px; opacity:0.8;">
+        Keluarga Karwur Tangdiaga
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <h3>Keluarga Karwur Tangdiaga</h3>
+
+    <p>
+      Dibangun sebagai ruang untuk mengenang dan menjaga cerita keluarga.
+    </p>
+
+    <p>
+      &copy; 2026 Karwur Tangdiaga
+    </p>
+
+  </footer>
+
+</body>
+</html>
